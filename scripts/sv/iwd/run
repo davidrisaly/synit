@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+sv start dbus >/dev/null
+
+rfkill unblock wifi
+udevadm settle
+
+exec /usr/lib/iwd/iwd 2>&1
