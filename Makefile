@@ -9,11 +9,11 @@ out:
 out/synit: out src/main.cpp
 	$(CXX) $(CXXFLAGS) -o $@ src/main.cpp
 
-/usr/local/sbin/sinit: out/synit
-	sudo install -m755 $@ $<
+/usr/local/sbin/synit: out/synit
+	sudo install -m755 $< $@
 
 build: out/synit
-install: /usr/local/sbin/sinit
+install: /usr/local/sbin/synit
 
 clean:
 	rm -rf out

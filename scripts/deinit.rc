@@ -3,10 +3,10 @@
 
 PATH=/usr/bin:/usr/sbin
 
-. /etc/sinit/functions
+. /etc/synit/functions
 detect_container
 [ -r /etc/rc.conf ] && . /etc/rc.conf
 echo
-for f in /etc/sinit/shutdown.d/*.sh; do
+for f in /etc/synit/shutdown.d/*.sh; do
 	[ -r $f ] && . $f
 done

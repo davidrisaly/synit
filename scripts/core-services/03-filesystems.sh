@@ -10,10 +10,10 @@ if [ -x /sbin/dmraid -o -x /bin/dmraid ]; then
     dmraid -i -ay
 fi
 
-if [ -x /bin/mdadm ]; then
-    msg "Activating software RAID arrays..."
-    mdadm -As
-fi
+# if [ -x /bin/mdadm ]; then
+#     msg "Activating software RAID arrays..."
+#     mdadm -As
+# fi
 
 if [ -x /bin/btrfs ]; then
     msg "Activating btrfs devices..."
@@ -27,7 +27,7 @@ fi
 
 if [ -e /etc/crypttab ]; then
     msg "Activating encrypted devices..."
-    awk -f /etc/sinit/crypt.awk /etc/crypttab
+    awk -f /etc/synit/crypt.awk /etc/crypttab
 
     if [ -x /sbin/vgchange -o -x /bin/vgchange ]; then
         msg "Activating LVM devices for dm-crypt..."

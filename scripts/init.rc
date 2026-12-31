@@ -3,33 +3,18 @@
 
 PATH=/usr/bin:/usr/sbin
 
-. /etc/sinit/functions
+. /etc/synit/functions
 . /etc/os-release
 
 msg "Welcome to $PRETTY_NAME!"
 
-[ -r /etc/rc.conf ] && . /etc/rc.conf
-
 # Start core services: one-time system tasks.
 detect_container
-for f in /etc/sinit/core-services/*.sh; do
+for f in /etc/synit/core-services/*.sh; do
 	[ -r $f ] && . $f
 done
 
 msg "Initialization complete, running stage 2..."
 
-# runlevel=default
-# for arg in $(cat /proc/cmdline); do
-#     if [ -d /etc/sinit/runsvdir/"$arg" ]; then
-#         echo "Runlevel detected: '$arg' (via kernel cmdline)"
-#         runlevel="$arg"
-#     fi
-# done
-
-[ -x /etc/rc.local ] && /etc/rc.local
-
-# runsvchdir "${runlevel}"
-# mkdir -p /run/sinit/runsvdir
-# ln -s /etc/sinit/runsvdir/current /run/runit/runsvdir/current
 exec env - PATH=$PATH \
-    runsvdir -P /etc/sinit/service 'log: ...........................................................................................................................................................................................................................................................................................................................................................................................................'
+    runsvdir -P /etc/synit/service 'log: ...........................................................................................................................................................................................................................................................................................................................................................................................................'
